@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress Software — DSA Sheet 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #12161f;
+    --surface2: #1a2030;
+    --border: #242b3d;
+    --accent: #4f8ef7;
+    --accent2: #38d9a9;
+    --accent3: #ffa94d;
+    --accent4: #f06595;
+    --text: #e8edf5;
+    --muted: #7a8ba8;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    padding: 40px 40px 28px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0b0e14 60%, #111827);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,142,247,0.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .company-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    border-radius: 4px;
+    padding: 4px 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 14px 0 6px;
+    line-height: 1.15;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-bottom: 20px;
+  }
+  .stats { display: flex; gap: 20px; flex-wrap: wrap; }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* LEGEND */
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    padding: 14px 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-asked { background: var(--accent4); }
+  .dot-high { background: var(--accent3); }
+  .dot-likely { background: var(--accent2); }
+
+  /* FILTERS */
+  .filters {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 16px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(79,142,247,0.08);
+  }
+
+  /* MAIN */
+  main { padding: 32px 40px 60px; }
+  .section { margin-bottom: 40px; }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    width: 28px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section-bar {
+    flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .section-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* TABLE */
+  .dsa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .dsa-table thead tr {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .dsa-table th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .dsa-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(36,43,61,0.6);
+    vertical-align: middle;
+  }
+  .dsa-table tr:hover td { background: rgba(79,142,247,0.03); }
+  .dsa-table tbody tr:last-child td { border-bottom: none; }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .q-name { font-weight: 600; color: var(--text); font-size: 13px; line-height: 1.4; }
+  .q-hint { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* STATUS BADGES */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .badge-asked { background: rgba(240,101,149,0.12); color: #f06595; border: 1px solid rgba(240,101,149,0.2); }
+  .badge-high  { background: rgba(255,169,77,0.12);  color: #ffa94d; border: 1px solid rgba(255,169,77,0.2); }
+  .badge-likely{ background: rgba(56,217,169,0.12);  color: #38d9a9; border: 1px solid rgba(56,217,169,0.2); }
+
+  /* DIFFICULTY */
+  .diff {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .diff-e { background: rgba(56,217,169,0.1); color: #38d9a9; }
+  .diff-m { background: rgba(255,169,77,0.1); color: #ffa94d; }
+  .diff-h { background: rgba(240,101,149,0.1); color: #f06595; }
+
+  /* TOPIC CHIP */
+  .topic {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  /* PROGRESS */
+  .check-col { text-align: center; }
+  .check-box {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .check-box.done {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .check-box.done::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* PROGRESS BAR */
+  .prog-bar-wrap {
+    height: 3px; background: var(--border);
+    border-radius: 999px;
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+  }
+  .prog-bar {
+    height: 100%; background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.4s;
+    width: 0%;
+  }
+  header { position: relative; }
+
+  .progress-summary {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 40px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .prog-track { flex: 1; height: 4px; background: var(--border); border-radius: 999px; }
+  .prog-fill { height: 100%; background: var(--accent2); border-radius: 999px; width: 0%; transition: width 0.3s; }
+  .prog-text { color: var(--accent2); font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 700px) {
+    header, main, footer, .legend, .filters, .progress-summary { padding-left: 18px; padding-right: 18px; }
+    h1 { font-size: 22px; }
+    .dsa-table th:nth-child(4),
+    .dsa-table td:nth-child(4) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <span class="company-tag">Progress Software · Campus Hiring 2026</span>
+  </div>
+  <h1>DSA <span>Question Sheet</span><br>Previously Asked + Most Likely</h1>
+  <p class="subtitle">// curated from interview experiences · geeksforgeeks · glassdoor · ambitionbox</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="total-count">65</div>
+      <div class="stat-label">Total<br>Questions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" style="color:var(--accent4)">22</div>
+      <div class="stat-label">Previously<br>Asked</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" style="color:var(--accent3)">28</div>
+      <div class="stat-label">High<br>Priority</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" style="color:var(--accent2)">15</div>
+      <div class="stat-label">Likely in<br>2026</div>
+    </div>
+  </div>
+  <div class="prog-bar-wrap"><div class="prog-bar" id="header-prog"></div></div>
+</header>
+
+<div class="progress-summary">
+  <span>Progress:</span>
+  <div class="prog-track"><div class="prog-fill" id="main-prog"></div></div>
+  <span class="prog-text" id="prog-label">0 / 65 solved</span>
+</div>
+
+<div class="legend">
+  <span class="legend-item"><span class="dot dot-asked"></span>Previously Asked at Progress</span>
+  <span class="legend-item"><span class="dot dot-high"></span>High Priority for 2026</span>
+  <span class="legend-item"><span class="dot dot-likely"></span>Likely New in 2026</span>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="filterAll(this)">All</button>
+  <button class="filter-btn" onclick="filterStatus('asked', this)">Previously Asked</button>
+  <button class="filter-btn" onclick="filterStatus('high', this)">High Priority</button>
+  <button class="filter-btn" onclick="filterStatus('likely', this)">Likely 2026</button>
+  <button class="filter-btn" onclick="filterDiff('E', this)">Easy</button>
+  <button class="filter-btn" onclick="filterDiff('M', this)">Medium</button>
+</div>
+
+<main>
+
+<!-- ===== ARRAYS & STRINGS ===== -->
+<div class="section" data-topic="arrays">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Arrays & Strings</h2>
+    <div class="section-bar"></div>
+    <span class="section-count">16 questions</span>
+  </div>
+  <div class="table-wrap">
+    <table class="dsa-table">
+      <thead><tr>
+        <th style="width:36px">✓</th>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Diff</th>
+        <th>Pattern</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Remove duplicates from sorted array</div><div class="q-hint">in-place, return new length</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Two Pointer</span></td>
+        </tr>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Palindrome check</div><div class="q-hint">reverse & compare or two-pointer</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">String</span></td>
+        </tr>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Reverse a string</div><div class="q-hint">in-place with two pointers</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">String</span></td>
+        </tr>
+        <tr data-status="asked" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Print all anagrams together</div><div class="q-hint">sort each word as key in hashmap</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Hashing</span></td>
+        </tr>
+        <tr data-status="asked" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Sort array by another array's order</div><div class="q-hint">use hashmap to store order index</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Sorting</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Two Sum</div><div class="q-hint">hashmap: value → index</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Hashing</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Maximum subarray sum (Kadane's)</div><div class="q-hint">track current and global max</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DP / Array</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Longest substring without repeating characters</div><div class="q-hint">sliding window + set</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Sliding Window</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Find second largest element</div><div class="q-hint">single pass, track two maxes</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Array</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Search in rotated sorted array</div><div class="q-hint">modified binary search</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Binary Search</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Product of array except self</div><div class="q-hint">prefix and suffix product arrays</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Prefix Sum</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Container with most water</div><div class="q-hint">two pointer, shrink from max side</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Two Pointer</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Move zeroes to end</div><div class="q-hint">two pointer, swap on non-zero</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Two Pointer</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Check if string is anagram of another</div><div class="q-hint">frequency array of 26 chars</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Hashing</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Trapping rain water</div><div class="q-hint">two pointer or prefix max arrays</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Two Pointer</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Star and number pattern printing</div><div class="q-hint">nested loops, understand pattern logic</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Loops</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== LINKED LIST ===== -->
+<div class="section" data-topic="linkedlist">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Linked Lists</h2>
+    <div class="section-bar"></div>
+    <span class="section-count">10 questions</span>
+  </div>
+  <div class="table-wrap">
+    <table class="dsa-table">
+      <thead><tr>
+        <th style="width:36px">✓</th>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Diff</th>
+        <th>Pattern</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="asked" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Insertion sort on doubly linked list</div><div class="q-hint">find correct position, rewire prev/next</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DLL</span></td>
+        </tr>
+        <tr data-status="asked" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Remove duplicates from linked list</div><div class="q-hint">similar to array but pointer rewiring</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Linked List</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Reverse a linked list</div><div class="q-hint">iterative: prev/curr/next pointers</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Linked List</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Detect cycle in linked list (Floyd's)</div><div class="q-hint">slow/fast pointer, meet = cycle</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Two Pointer</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Find middle of linked list</div><div class="q-hint">slow moves 1x, fast moves 2x</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Two Pointer</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Merge two sorted linked lists</div><div class="q-hint">compare heads, recurse or iterate</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Merge</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Check if linked list is palindrome</div><div class="q-hint">reverse second half, compare</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Two Pointer</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Remove Nth node from end</div><div class="q-hint">two pointer with N-gap between them</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Two Pointer</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Delete a node (no head access)</div><div class="q-hint">copy next node's data, skip next</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Linked List</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Flatten a multilevel doubly linked list</div><div class="q-hint">DFS recursion or stack approach</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DLL / Recursion</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== STACKS & QUEUES ===== -->
+<div class="section" data-topic="stacks">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Stacks & Queues</h2>
+    <div class="section-bar"></div>
+    <span class="section-count">9 questions</span>
+  </div>
+  <div class="table-wrap">
+    <table class="dsa-table">
+      <thead><tr>
+        <th style="width:36px">✓</th>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Diff</th>
+        <th>Pattern</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Valid parentheses / balanced brackets</div><div class="q-hint">push open, pop on closing match</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Stack</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Next greater element</div><div class="q-hint">monotonic stack, iterate right to left</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Monotonic Stack</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Implement stack using two queues</div><div class="q-hint">make push or pop costly</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Stack/Queue</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Min Stack (getMin in O(1))</div><div class="q-hint">auxiliary stack tracking minimums</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Stack</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Evaluate postfix expression</div><div class="q-hint">push numbers, apply ops on operators</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Stack</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Largest rectangle in histogram</div><div class="q-hint">stack of indices, find left/right bounds</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Monotonic Stack</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Sliding window maximum</div><div class="q-hint">monotonic deque, front = max</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Deque</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Reverse a string using stack</div><div class="q-hint">push all chars, pop = reversed</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Stack</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">LRU Cache implementation</div><div class="q-hint">doubly linked list + hashmap</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DLL + HashMap</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== TREES ===== -->
+<div class="section" data-topic="trees">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Trees & Binary Search Trees</h2>
+    <div class="section-bar"></div>
+    <span class="section-count">12 questions</span>
+  </div>
+  <div class="table-wrap">
+    <table class="dsa-table">
+      <thead><tr>
+        <th style="width:36px">✓</th>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Diff</th>
+        <th>Pattern</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Inorder / Preorder / Postorder traversal</div><div class="q-hint">recursion or iterative with stack</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Level order traversal (BFS)</div><div class="q-hint">queue, process level by level</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">BFS</span></td>
+        </tr>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Height (max depth) of binary tree</div><div class="q-hint">1 + max(left, right) recursively</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Diameter of a binary tree</div><div class="q-hint">max of left_height + right_height across all nodes</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Check if binary tree is balanced</div><div class="q-hint">height diff of subtrees ≤ 1 at every node</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Search in BST</div><div class="q-hint">go left if smaller, right if larger</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">BST</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Lowest Common Ancestor (LCA)</div><div class="q-hint">if both in left/right subtree, split = LCA</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Check if two trees are identical</div><div class="q-hint">recurse: same val, same left, same right</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Right / left view of binary tree</div><div class="q-hint">BFS, take last/first node per level</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">BFS</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Serialize and deserialize binary tree</div><div class="q-hint">BFS with null markers</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">BFS</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Kth smallest in BST</div><div class="q-hint">inorder traversal, pick kth element</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">BST</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Validate BST</div><div class="q-hint">pass min/max bounds at each node</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">BST</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== GRAPHS ===== -->
+<div class="section" data-topic="graphs">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Graphs</h2>
+    <div class="section-bar"></div>
+    <span class="section-count">8 questions</span>
+  </div>
+  <div class="table-wrap">
+    <table class="dsa-table">
+      <thead><tr>
+        <th style="width:36px">✓</th>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Diff</th>
+        <th>Pattern</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">BFS traversal of a graph</div><div class="q-hint">queue + visited array</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">BFS</span></td>
+        </tr>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">DFS traversal of a graph</div><div class="q-hint">recursion + visited array</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Detect cycle in undirected graph</div><div class="q-hint">BFS/DFS with parent tracking</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Number of connected components</div><div class="q-hint">DFS/BFS from each unvisited node</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Topological sort</div><div class="q-hint">DFS post-order or Kahn's algorithm (BFS)</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">DAG</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Shortest path in unweighted graph</div><div class="q-hint">BFS, distance array</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">BFS</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Flood fill / number of islands</div><div class="q-hint">DFS on grid cells</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Grid DFS</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Bipartite graph check</div><div class="q-hint">2-color BFS, alternating colors</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">BFS</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== SORTING & SEARCHING ===== -->
+<div class="section" data-topic="sorting">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Sorting & Searching</h2>
+    <div class="section-bar"></div>
+    <span class="section-count">7 questions</span>
+  </div>
+  <div class="table-wrap">
+    <table class="dsa-table">
+      <thead><tr>
+        <th style="width:36px">✓</th>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Diff</th>
+        <th>Pattern</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Best sorting algorithm for a sorted array</div><div class="q-hint">insertion sort O(n) for nearly sorted</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Sorting Theory</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Merge sort (implement + explain)</div><div class="q-hint">divide-and-conquer, O(n log n) stable</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Divide & Conquer</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Quick sort (implement + pivot logic)</div><div class="q-hint">Lomuto or Hoare partition</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Divide & Conquer</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Binary search (iterative)</div><div class="q-hint">lo = mid+1 or hi = mid-1 logic</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">Binary Search</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Kth largest element in array</div><div class="q-hint">quickselect O(n) average</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">QuickSelect</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Find first and last position (binary search)</div><div class="q-hint">two binary searches, left & right bound</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Binary Search</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Count inversions in array</div><div class="q-hint">merge sort variant</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Merge Sort</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== DYNAMIC PROGRAMMING ===== -->
+<div class="section" data-topic="dp">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Dynamic Programming</h2>
+    <div class="section-bar"></div>
+    <span class="section-count">7 questions</span>
+  </div>
+  <div class="table-wrap">
+    <table class="dsa-table">
+      <thead><tr>
+        <th style="width:36px">✓</th>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Diff</th>
+        <th>Pattern</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Fibonacci (memoization + tabulation)</div><div class="q-hint">know both top-down and bottom-up</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">1D DP</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Longest Common Subsequence (LCS)</div><div class="q-hint">2D dp table, if match +1 else max</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">2D DP</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">0/1 Knapsack problem</div><div class="q-hint">dp[i][w] = include or exclude item i</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Knapsack</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Longest Increasing Subsequence (LIS)</div><div class="q-hint">O(n²) DP or O(n log n) patience sort</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">1D DP</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Climbing stairs (ways to reach top)</div><div class="q-hint">dp[i] = dp[i-1] + dp[i-2]</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">1D DP</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Coin change (minimum coins)</div><div class="q-hint">dp[amount] = 1 + min over coins</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Unbounded KS</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Edit distance (Levenshtein)</div><div class="q-hint">insert/delete/replace → 2D DP</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">2D DP</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== HASHING ===== -->
+<div class="section" data-topic="hashing">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Hashing & HashMaps</h2>
+    <div class="section-bar"></div>
+    <span class="section-count">6 questions</span>
+  </div>
+  <div class="table-wrap">
+    <table class="dsa-table">
+      <thead><tr>
+        <th style="width:36px">✓</th>
+        <th>Question</th>
+        <th>Status</th>
+        <th>Diff</th>
+        <th>Pattern</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="asked" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Remove duplicate numbers from large file</div><div class="q-hint">use HashSet, stream line by line</div></td>
+          <td><span class="badge badge-asked">● asked</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">HashSet</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">First non-repeating character</div><div class="q-hint">LinkedHashMap to preserve order</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">HashMap</span></td>
+        </tr>
+        <tr data-status="high" data-diff="E">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Frequency count of elements</div><div class="q-hint">HashMap: elem → count</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-e">Easy</span></td>
+          <td><span class="topic">HashMap</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Subarray with zero sum</div><div class="q-hint">prefix sum + HashSet, repeat = zero sum</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Prefix Sum</span></td>
+        </tr>
+        <tr data-status="high" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Longest subarray with given sum k</div><div class="q-hint">prefix sum + HashMap: sum → earliest index</div></td>
+          <td><span class="badge badge-high">● high</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Prefix Sum</span></td>
+        </tr>
+        <tr data-status="likely" data-diff="M">
+          <td class="check-col"><span class="check-box" onclick="toggle(this)"></span></td>
+          <td><div class="q-name">Top K frequent elements</div><div class="q-hint">HashMap + min-heap or bucket sort</div></td>
+          <td><span class="badge badge-likely">● likely</span></td>
+          <td><span class="diff diff-m">Medium</span></td>
+          <td><span class="topic">Heap + HashMap</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div>Progress Software DSA Sheet · Built for 2026 Campus Hiring</div>
+  <div id="foot-prog" style="color:var(--accent2)">0 / 65 done</div>
+</footer>
+
+<script>
+  let total = 0;
+  let done = 0;
+
+  function countAll() {
+    total = document.querySelectorAll('.check-box').length;
+    document.getElementById('total-count').textContent = total;
+  }
+
+  function toggle(el) {
+    el.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    done = document.querySelectorAll('.check-box.done').length;
+    const pct = total > 0 ? (done / total * 100).toFixed(0) : 0;
+    document.getElementById('main-prog').style.width = pct + '%';
+    document.getElementById('prog-fill') && (document.getElementById('prog-fill').style.width = pct + '%');
+    document.getElementById('header-prog').style.width = pct + '%';
+    document.getElementById('prog-label').textContent = done + ' / ' + total + ' solved';
+    document.getElementById('foot-prog').textContent = done + ' / ' + total + ' done';
+  }
+
+  function filterAll(btn) {
+    setActive(btn);
+    document.querySelectorAll('.dsa-table tbody tr').forEach(r => r.style.display = '');
+  }
+
+  function filterStatus(status, btn) {
+    setActive(btn);
+    document.querySelectorAll('.dsa-table tbody tr').forEach(r => {
+      r.style.display = r.dataset.status === status ? '' : 'none';
+    });
+  }
+
+  function filterDiff(diff, btn) {
+    setActive(btn);
+    document.querySelectorAll('.dsa-table tbody tr').forEach(r => {
+      r.style.display = r.dataset.diff === diff ? '' : 'none';
+    });
+  }
+
+  function setActive(btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  countAll();
+</script>
+</body>
+</html>
